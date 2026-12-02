@@ -34,10 +34,6 @@ Full container stack:
 docker compose up --build
 ```
 
-UI: http://localhost:3000  
-API: http://localhost:4000  
-Analytics/OpenAPI: http://localhost:8000/docs
-
 ## Tests
 
 ```powershell
