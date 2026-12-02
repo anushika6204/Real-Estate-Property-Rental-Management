@@ -55,3 +55,5 @@ POST `/api/v1/auth/login` with an email and role. Use the returned bearer token 
 Automated tests cover API validation, authorization, duplicate applications, lease prerequisites, analytics calculations, geospatial filtering, and invalid periods. Dockerfiles and Compose cover UI, API, analytics, PostgreSQL, Redis, and health checks. The GitHub Actions workflow runs tests and builds containers.
 
 Known limitation: the Express API uses an explicit in-memory store for local demo reliability. PostgreSQL schema is provided as the production migration; connect a repository implementation and run migrations before real deployment. The integration section uses sandbox placeholders and must not create binding signatures or real payments.
+
+##project URL: https://github.com/anushika6204/Real-Estate-Property-Rental-Management
