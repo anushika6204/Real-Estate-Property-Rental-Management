@@ -1,0 +1,3 @@
+export default function Owner() {
+  return <main><nav className="nav"><a className="brand" href="/">PropertySphere</a><div className="nav-links"><a href="/properties">Properties</a><a href="/tenant">Tenant view</a></div></nav><section className="section"><span className="eyebrow">Owner portal</span><h1>Portfolio overview</h1><div className="grid"><article className="card"><div className="card-body"><p className="muted">Monthly rent</p><h2>₹77,000</h2></div></article><article className="card"><div className="card-body"><p className="muted">Occupancy</p><h2>50%</h2></div></article><article className="card"><div className="card-body"><p className="muted">Open applications</p><h2>3</h2></div></article></div></section></main>;
+}

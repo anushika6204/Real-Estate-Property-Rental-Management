@@ -1,0 +1,3 @@
+export default function Tenant() {
+  return <main><nav className="nav"><a className="brand" href="/">PropertySphere</a><div className="nav-links"><a href="/maintenance">Maintenance</a><a href="/properties">Find a home</a></div></nav><section className="section"><span className="eyebrow">Tenant portal</span><h1>My rental</h1><article className="card"><div className="card-body"><h2>Harbor Heights · A-1204</h2><p className="muted">Lease: 1 Jan 2026 – 31 Dec 2026</p><p><strong>Next rent:</strong> ₹45,000 due 01 Jan 2027</p><span className="status">Lease active</span></div></article></section></main>;
+}

@@ -1,0 +1,10 @@
+{
+  "info": { "name":"PropertySphere", "schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "item":[
+    {"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:4000/api/v1/auth/login","body":{"mode":"raw","raw":"{\"email\":\"owner@example.test\",\"role\":\"owner\"}"}}},
+    {"name":"Properties","request":{"method":"GET","url":"http://localhost:4000/api/v1/properties?page=1&limit=20"}},
+    {"name":"Create application","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:4000/api/v1/applications","body":{"mode":"raw","raw":"{\"propertyId\":\"prop-1\",\"unitId\":\"unit-1\",\"monthlyIncome\":90000}"}}},
+    {"name":"Create lease","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:4000/api/v1/leases","body":{"mode":"raw","raw":"{\"unitId\":\"unit-1\",\"applicationId\":\"app-1\",\"tenantId\":\"tenant-1\",\"startDate\":\"2027-01-01\",\"endDate\":\"2027-12-31\",\"monthlyRent\":45000}"}}},
+    {"name":"Property metrics","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8000/api/v1/analytics/property","body":{"mode":"raw","raw":"{\"property_id\":\"prop-1\",\"monthly_rent\":45000,\"valuation\":10000000,\"occupied_months\":10,\"total_months\":12,\"annual_maintenance_cost\":120000,\"arrears\":9000}"}}}
+  ]
+}

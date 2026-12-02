@@ -1,0 +1,3 @@
+export default function Maintenance() {
+  return <main><nav className="nav"><a className="brand" href="/">PropertySphere</a><div className="nav-links"><a href="/tenant">My rental</a></div></nav><section className="section"><span className="eyebrow">Support</span><h1>Maintenance requests</h1><form className="card" style={{padding:24,maxWidth:640}}><label>Issue title<input required name="title" style={{display:"block",width:"100%",padding:12,margin:"8px 0 18px"}}/></label><label>Description<textarea required name="description" rows={5} style={{display:"block",width:"100%",padding:12,margin:"8px 0 18px"}}/></label><button className="button">Submit request</button></form></section></main>;
+}

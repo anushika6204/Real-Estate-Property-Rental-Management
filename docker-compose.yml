@@ -1,0 +1,31 @@
+services:
+  web:
+    build: { context: ., dockerfile: Dockerfile.web }
+    ports: ["3000:3000"]
+    depends_on: [api]
+  api:
+    build: { context: ., dockerfile: Dockerfile.api }
+    ports: ["4000:4000"]
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://property:property@postgres:5432/propertysphere}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+      JWT_SECRET: ${JWT_SECRET:-development-only-secret-change-me}
+    depends_on: [postgres, redis]
+    healthcheck: { test: ["CMD","wget","-q","--spider","http://localhost:4000/health"], interval: 10s, timeout: 3s, retries: 5 }
+  analytics:
+    build: { context: ., dockerfile: Dockerfile.analytics }
+    ports: ["8000:8000"]
+    healthcheck: { test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"], interval: 10s, timeout: 3s, retries: 5 }
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: propertysphere
+      POSTGRES_USER: property
+      POSTGRES_PASSWORD: property
+    ports: ["5432:5432"]
+    volumes: [postgres-data:/var/lib/postgresql/data]
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+volumes:
+  postgres-data:

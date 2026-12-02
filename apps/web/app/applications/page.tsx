@@ -1,0 +1,3 @@
+export default function Applications() {
+  return <main><nav className="nav"><a className="brand" href="/">PropertySphere</a></nav><section className="section"><span className="eyebrow">Rental application</span><h1>Tell us about yourself</h1><form className="card" style={{padding:24,maxWidth:640}}><label>Monthly income<input name="income" type="number" min="1" required style={{display:"block",width:"100%",padding:12,margin:"8px 0 18px"}}/></label><label>Employment information<textarea name="employment" required style={{display:"block",width:"100%",padding:12,margin:"8px 0 18px"}}/></label><button className="button">Submit application</button></form></section></main>;
+}
